@@ -1,9 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    font-family: 'DM Sans', sans-serif;
-    color: #eef1f7;
-    background: #090d18;
+    --brand-purple: hsl(258, 61%, 62%);     /* Gloomy Purple */
+    --brand-corbeau: #120928;    /* Corbeau */
+    --brand-grey-dawn: #B9C1CE;  /* Grey Dawn */
+    --brand-plaster: #EAEAEA;    /* Plaster */
+    --brand-black-wash: #0C0D0E; /* Black Wash */
+    --brand-white: #FFFFFF;
+
+    font-family: 'Delight', 'DM Sans', sans-serif;
+    color: var(--brand-plaster);
+    background: var(--brand-corbeau);
     font-synthesis: none;
     text-rendering: optimizeLegibility
 }
@@ -15,7 +22,10 @@
 body {
     margin: 0;
     min-width: 320px;
-    background: radial-gradient(ellipse at 70% 0%, #17233a 0, transparent 38%), #090d18
+    background:
+        radial-gradient(ellipse at 72% 0%, rgba(135, 99, 217, 0.22) 0, transparent 42%),
+        var(--brand-corbeau);
+    color: var(--brand-plaster)
 }
 
 button,
@@ -34,32 +44,51 @@ input {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #ffffff14
+    border-bottom: 1px solid rgba(185, 193, 206, 0.16)
 }
 
 .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
-    color: #f5f7fb;
     text-decoration: none;
-    font: 700 13px 'Space Grotesk', sans-serif;
-    letter-spacing: .12em
+    padding: 6px 8px 6px 0
 }
 
-.brand-mark {
-    width: 27px;
-    height: 27px;
-    border-radius: 8px;
-    background: #c8ff3d;
-    color: #111827;
-    display: grid;
-    place-items: center
+/* Shiera™ Logo Lockup — respects clear zone, no shadow/blur/outline */
+.shiera-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34em;
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap
 }
 
-.brand-muted {
-    color: #788398;
-    margin-left: -7px
+
+.shiera-mark {
+  display: block;
+  flex-shrink: 0;
+  max-width: none;
+}
+
+
+.shiera-wordmark {
+    font-family: 'Delight', 'DM Sans', 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: flex-start
+}
+
+.shiera-tm {
+    font-size: 0.22em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-left: 0.14em;
+    margin-top: 0.22em;
+    line-height: 1;
+    opacity: 0.85
 }
 
 .secure-label,
@@ -69,7 +98,7 @@ input {
     font-size: 10px;
     letter-spacing: .16em;
     font-weight: 700;
-    color: #929db1
+    color: var(--brand-grey-dawn)
 }
 
 .live-dot,
@@ -78,7 +107,7 @@ input {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #c8ff3d;
+    background: var(--brand-purple);
     margin-right: 8px
 }
 
@@ -88,30 +117,33 @@ input {
 }
 
 .eyebrow {
-    color: #c8ff3d;
+    color: var(--brand-purple);
     margin-bottom: 17px
 }
 
 .intro h1 {
-    font: 700 clamp(42px, 6vw, 68px)/.99 'Space Grotesk', sans-serif;
-    letter-spacing: -.055em;
-    margin: 0
+    font: 500 clamp(42px, 6vw, 68px)/.99 'Delight', 'Space Grotesk', 'DM Sans', sans-serif;
+    letter-spacing: -.02em;
+    margin: 0;
+    color: var(--brand-white)
 }
 
 .intro h1 span {
-    color: #c8ff3d
+    color: var(--brand-purple)
 }
 
 .intro p {
-    color: #9aa5b8;
+    color: var(--brand-grey-dawn);
     line-height: 1.7;
     max-width: 560px;
     margin: 22px 0 0;
-    font-size: 15px
+    font-size: 15px;
+    font-weight: 300
 }
 
 .intro p strong {
-    color: #e9edf5
+    color: var(--brand-plaster);
+    font-weight: 500
 }
 
 .workspace {
@@ -122,8 +154,8 @@ input {
 }
 
 .editor-panel {
-    background: #111827;
-    border: 1px solid #ffffff12;
+    background: var(--brand-black-wash);
+    border: 1px solid rgba(185, 193, 206, 0.16);
     border-radius: 18px;
     padding: 28px
 }
@@ -138,31 +170,34 @@ input {
 .step-number {
     width: 34px;
     height: 34px;
-    border: 1px solid #c8ff3d55;
-    color: #c8ff3d;
+    border: 1px solid rgba(135, 99, 217, 0.55);
+    color: var(--brand-purple);
     border-radius: 10px;
     display: grid;
     place-items: center;
-    font: 600 12px 'Space Grotesk'
+    font: 500 12px 'Delight', 'Space Grotesk', sans-serif
 }
 
 .section-heading h2,
 .preview-top h2 {
-    font: 600 19px 'Space Grotesk';
-    margin: 0 0 4px
+    font: 500 19px 'Delight', 'Space Grotesk', sans-serif;
+    letter-spacing: -.01em;
+    margin: 0 0 4px;
+    color: var(--brand-plaster)
 }
 
 .section-heading p {
     margin: 0;
-    color: #8490a4;
+    color: var(--brand-grey-dawn);
+    opacity: .78;
     font-size: 12px
 }
 
 .field-label {
     display: block;
-    color: #aeb8c8;
+    color: var(--brand-grey-dawn);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: .12em;
     margin-bottom: 9px
 }
@@ -170,16 +205,20 @@ input {
 .text-input {
     width: 100%;
     height: 49px;
-    border: 1px solid #344052;
+    border: 1px solid rgba(185, 193, 206, 0.28);
     border-radius: 9px;
-    background: #0c1320;
-    color: #f5f7fb;
+    background: var(--brand-corbeau);
+    color: var(--brand-plaster);
     padding: 0 14px;
     outline: none
 }
 
+.text-input::placeholder {
+    color: rgba(185, 193, 206, 0.55)
+}
+
 .text-input:focus {
-    border-color: #c8ff3d
+    border-color: var(--brand-purple)
 }
 
 .second-heading {
@@ -188,9 +227,9 @@ input {
 
 .upload-zone {
     min-height: 150px;
-    border: 1px dashed #526078;
+    border: 1px dashed rgba(185, 193, 206, 0.42);
     border-radius: 12px;
-    background: #0c1320;
+    background: var(--brand-corbeau);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -199,7 +238,11 @@ input {
     cursor: pointer;
     overflow: hidden;
     position: relative;
-    color: #e9edf5
+    color: var(--brand-plaster)
+}
+
+.upload-zone:hover {
+    border-color: rgba(135, 99, 217, 0.7)
 }
 
 .upload-zone input {
@@ -210,35 +253,38 @@ input {
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: #c8ff3d18;
-    color: #c8ff3d;
+    background: rgba(135, 99, 217, 0.16);
+    color: var(--brand-purple);
     display: grid;
     place-items: center
 }
 
 .upload-zone strong {
-    font-size: 13px
+    font-size: 13px;
+    font-weight: 500
 }
 
 .upload-zone>span:not(.upload-icon) {
     font-size: 11px;
-    color: #8490a4
+    color: var(--brand-grey-dawn);
+    opacity: .8
 }
 
 .upload-preview {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    opacity: .8
+    opacity: .85
 }
 
 .change-photo {
     position: absolute;
     bottom: 10px;
-    background: #090d18dd;
+    background: rgba(18, 9, 40, 0.9);
+    border: 1px solid rgba(185, 193, 206, 0.25);
     padding: 7px 12px;
     border-radius: 20px;
-    color: #fff !important
+    color: var(--brand-plaster) !important
 }
 
 .template-list {
@@ -253,16 +299,16 @@ input {
     gap: 12px;
     padding: 10px;
     border-radius: 11px;
-    border: 1px solid #303b4e;
-    background: #0c1320;
+    border: 1px solid rgba(185, 193, 206, 0.22);
+    background: var(--brand-corbeau);
     text-align: left;
-    color: #eef1f7;
+    color: var(--brand-plaster);
     cursor: pointer
 }
 
 .template-option.selected {
-    border-color: #c8ff3d;
-    background: #c8ff3d0a
+    border-color: var(--brand-purple);
+    background: rgba(135, 99, 217, 0.12)
 }
 
 .template-thumb {
@@ -272,20 +318,20 @@ input {
     border-radius: 5px;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(150deg, #788da5, #101521)
+    background: linear-gradient(150deg, var(--brand-grey-dawn), var(--brand-corbeau))
 }
 
 .template-thumb:before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, #05070de8, transparent 70%)
+    background: linear-gradient(0deg, rgba(18, 9, 40, 0.92), transparent 70%)
 }
 
 .template-thumb span {
     position: absolute;
     inset: 0;
-    background: linear-gradient(140deg, #8b9db1, #26374c 55%, #101521)
+    background: linear-gradient(140deg, var(--brand-grey-dawn), #35235f 55%, var(--brand-corbeau))
 }
 
 .template-thumb i {
@@ -294,7 +340,7 @@ input {
     right: 5px;
     bottom: 17px;
     height: 4px;
-    background: #fff
+    background: var(--brand-plaster)
 }
 
 .template-thumb b {
@@ -303,41 +349,41 @@ input {
     bottom: 8px;
     width: 24px;
     height: 3px;
-    background: #c8ff3d
+    background: var(--brand-purple)
 }
 
 .template-thumb.bold {
-    background: #19251b
+    background: var(--brand-corbeau)
 }
 
 .template-thumb.bold span {
-    background: linear-gradient(135deg, #c8ff3d, #273d32 45%, #080d12)
+    background: linear-gradient(135deg, var(--brand-purple), #301b63 45%, var(--brand-black-wash))
 }
 
 .template-thumb.bold b {
-    background: #c8ff3d
+    background: var(--brand-purple)
 }
 
 .template-thumb.minimal {
-    background: #dce3ec
+    background: var(--brand-plaster)
 }
 
 .template-thumb.minimal span {
-    background: linear-gradient(135deg, #8397b0, #26374c)
+    background: linear-gradient(135deg, var(--brand-grey-dawn), #2d1e54)
 }
 
 .template-thumb.minimal:before {
     inset: 35px 4px 4px;
-    background: #f4f6fa
+    background: var(--brand-plaster)
 }
 
 .template-thumb.minimal i {
-    background: #18253a;
+    background: var(--brand-corbeau);
     bottom: 17px
 }
 
 .template-thumb.minimal b {
-    background: #2866c7
+    background: var(--brand-purple)
 }
 
 .template-info {
@@ -348,28 +394,30 @@ input {
 }
 
 .template-info strong {
-    font-size: 12px
+    font-size: 12px;
+    font-weight: 500
 }
 
 .template-info small {
     font-size: 10px;
-    color: #8490a4;
+    color: var(--brand-grey-dawn);
+    opacity: .8;
     line-height: 1.4
 }
 
 .radio-check {
     width: 20px;
     height: 20px;
-    border: 1px solid #526078;
+    border: 1px solid rgba(185, 193, 206, 0.45);
     border-radius: 50%;
     display: grid;
     place-items: center;
-    color: #101720
+    color: var(--brand-white)
 }
 
 .selected .radio-check {
-    background: #c8ff3d;
-    border-color: #c8ff3d
+    background: var(--brand-purple);
+    border-color: var(--brand-purple)
 }
 
 .generate-button,
@@ -379,34 +427,41 @@ input {
     margin-top: 23px;
     border: 0;
     border-radius: 9px;
-    background: #c8ff3d;
-    color: #10170a;
-    font-weight: 700;
+    background: var(--brand-purple);
+    color: var(--brand-white);
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     cursor: pointer;
     text-decoration: none;
-    font-size: 13px
+    font-size: 13px;
+    transition: opacity .15s ease
+}
+
+.generate-button:hover:not(:disabled),
+.download-button:hover {
+    opacity: .92
 }
 
 .generate-button:disabled {
-    opacity: .65;
+    opacity: .6;
     cursor: wait
 }
 
 .privacy-note {
     text-align: center;
-    color: #778398;
+    color: var(--brand-grey-dawn);
+    opacity: .72;
     font-size: 10px;
     margin: 12px 0 0
 }
 
 .inline-error {
-    background: #4b1f2a;
-    color: #ffc4ce;
-    border: 1px solid #8b3445;
+    background: rgba(135, 99, 217, 0.14);
+    color: var(--brand-plaster);
+    border: 1px solid var(--brand-purple);
     border-radius: 8px;
     padding: 10px;
     font-size: 12px;
@@ -427,7 +482,7 @@ input {
 
 .preview-kicker {
     font-size: 9px;
-    color: #c8ff3d
+    color: var(--brand-purple)
 }
 
 .preview-top h2 {
@@ -440,8 +495,8 @@ input {
     gap: 5px;
     font-size: 9px;
     letter-spacing: .12em;
-    color: #9ca8ba;
-    border: 1px solid #ffffff20;
+    color: var(--brand-grey-dawn);
+    border: 1px solid rgba(185, 193, 206, 0.28);
     padding: 7px 9px;
     border-radius: 20px
 }
@@ -449,19 +504,19 @@ input {
 .poster-frame {
     max-width: 440px;
     margin: 0 auto;
-    background: #141c2b;
+    background: var(--brand-black-wash);
     padding: 9px;
-    border: 1px solid #ffffff1c;
+    border: 1px solid rgba(185, 193, 206, 0.2);
     border-radius: 15px;
-    box-shadow: 0 25px 70px #0007
+    box-shadow: 0 25px 70px rgba(12, 13, 14, 0.65)
 }
 
 .mock-poster {
     aspect-ratio: 4/5;
     position: relative;
     overflow: hidden;
-    background: #243246;
-    color: #fff
+    background: var(--brand-corbeau);
+    color: var(--brand-plaster)
 }
 
 .mock-photo {
@@ -480,8 +535,8 @@ input {
     justify-content: center;
     flex-direction: column;
     gap: 12px;
-    color: #91a0b6;
-    background: linear-gradient(140deg, #35465e, #111827)
+    color: var(--brand-grey-dawn);
+    background: linear-gradient(145deg, #27174d, var(--brand-corbeau) 58%, var(--brand-black-wash))
 }
 
 .mock-placeholder span {
@@ -491,7 +546,18 @@ input {
 .mock-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #080d1820 15%, #080d18 100%)
+    background: linear-gradient(180deg, rgba(18, 9, 40, 0.32) 0%, rgba(18, 9, 40, 0.14) 30%, rgba(18, 9, 40, 0.96) 100%)
+}
+
+.mock-brand {
+    position: absolute;
+    top: 6%;
+    left: 7%;
+    z-index: 2
+}
+
+.mock-brand-inline {
+    margin-bottom: 12px
 }
 
 .mock-copy {
@@ -505,8 +571,8 @@ input {
 }
 
 .mock-badge {
-    background: #fff;
-    color: #101521;
+    background: var(--brand-plaster);
+    color: var(--brand-corbeau);
     border-radius: 30px;
     padding: 8px 12px;
     font-size: 9px;
@@ -518,33 +584,35 @@ input {
 .mock-copy p {
     font-size: clamp(13px, 2vw, 18px);
     margin: 0 0 5px;
-    color: #dce2ec
+    color: var(--brand-grey-dawn)
 }
 
 .mock-copy h3 {
-    font: 700 clamp(23px, 4vw, 42px)/1.05 'Space Grotesk';
-    letter-spacing: -.04em;
+    font: 500 clamp(23px, 4vw, 42px)/1.05 'Delight', 'Space Grotesk', sans-serif;
+    letter-spacing: -.02em;
     margin: 0 0 20px;
     max-width: 100%;
-    overflow-wrap: anywhere
+    overflow-wrap: anywhere;
+    color: var(--brand-white)
 }
 
 .mock-copy strong {
-    font: 700 clamp(18px, 2.8vw, 28px) 'Space Grotesk';
-    margin-bottom: 10px
+    font: 500 clamp(18px, 2.8vw, 28px) 'Delight', 'Space Grotesk', sans-serif;
+    margin-bottom: 10px;
+    color: var(--brand-plaster)
 }
 
 .mock-copy small {
     font-size: clamp(8px, 1vw, 11px);
-    color: #d1d8e3
+    color: var(--brand-grey-dawn)
 }
 
 .mock-footer {
     position: absolute;
     bottom: 0;
     height: 5%;
-    background: #f4f1ea;
-    color: #182033;
+    background: var(--brand-plaster);
+    color: var(--brand-corbeau);
     width: 100%;
     display: flex;
     align-items: center;
@@ -552,30 +620,48 @@ input {
     font-size: 9px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    font-weight: 700
+    font-weight: 700;
+    text-align: center
 }
 
 .poster-frame.bold .mock-shade {
-    background: linear-gradient(180deg, #07110a00 20%, #07110ae8 100%)
+    background: linear-gradient(180deg, rgba(18, 9, 40, 0.3) 0%, rgba(135, 99, 217, 0.08) 38%, rgba(18, 9, 40, 0.94) 100%)
+}
+
+.poster-frame.bold .mock-poster::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.6%;
+    background: var(--brand-purple);
+    z-index: 2
 }
 
 .poster-frame.bold .mock-badge {
-    background: #c8ff3d;
+    background: var(--brand-purple);
+    color: var(--brand-white);
     border-radius: 3px
 }
 
 .poster-frame.bold .mock-copy h3 {
-    color: #c8ff3d;
+    color: var(--brand-purple);
     font-size: clamp(29px, 5vw, 52px)
 }
 
+.poster-frame.bold .mock-footer {
+    background: var(--brand-purple);
+    color: var(--brand-white)
+}
+
 .poster-frame.minimal .mock-shade {
-    background: linear-gradient(180deg, #07111a00 35%, #07111a66 100%)
+    background: linear-gradient(180deg, rgba(18, 9, 40, 0.06) 35%, rgba(18, 9, 40, 0.45) 100%)
 }
 
 .poster-frame.minimal .mock-copy {
-    background: #f4f6fa;
-    color: #18253a;
+    background: var(--brand-plaster);
+    color: var(--brand-corbeau);
     left: 5%;
     right: 5%;
     bottom: 9%;
@@ -585,26 +671,26 @@ input {
 
 .poster-frame.minimal .mock-badge {
     background: transparent;
-    color: #53647c;
+    color: #4f4668;
     padding: 0;
-    margin-bottom: 12px
+    margin-bottom: 10px
 }
 
 .poster-frame.minimal .mock-copy h3 {
-    color: #18253a
+    color: var(--brand-corbeau)
 }
 
 .poster-frame.minimal .mock-copy strong {
-    color: #18253a
+    color: var(--brand-corbeau)
 }
 
 .poster-frame.minimal .mock-copy small {
-    color: #53647c
+    color: #4f4668
 }
 
 .poster-frame.minimal .mock-footer {
-    background: #2866c7;
-    color: #fff
+    background: var(--brand-corbeau);
+    color: var(--brand-plaster)
 }
 
 .final-poster {
@@ -618,13 +704,12 @@ input {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    color: #8995a8;
+    color: var(--brand-grey-dawn);
     font-size: 11px;
     padding: 18px 5px
 }
 
 .preview-hint svg {
-    color: #c8ff3d;
     flex: none
 }
 
@@ -641,11 +726,12 @@ input {
 
 .footer {
     margin-top: 65px;
-    border-top: 1px solid #ffffff14;
+    border-top: 1px solid rgba(185, 193, 206, 0.16);
     padding: 22px 0 28px;
     display: flex;
     justify-content: space-between;
-    color: #788398;
+    color: var(--brand-grey-dawn);
+    opacity: .78;
     font-size: 9px;
     letter-spacing: .12em
 }
@@ -656,24 +742,24 @@ input {
     place-content: center;
     justify-items: center;
     gap: 14px;
-    color: #aeb8c8
+    color: var(--brand-grey-dawn)
 }
 
 .error-card {
     max-width: 440px;
     padding: 30px;
-    border: 1px solid #ffffff20;
-    background: #111827;
+    border: 1px solid rgba(185, 193, 206, 0.22);
+    background: var(--brand-black-wash);
     border-radius: 14px
 }
 
 .error-card h1 {
-    font: 600 24px 'Space Grotesk';
-    color: #fff
+    font: 500 24px 'Delight', 'Space Grotesk', sans-serif;
+    color: var(--brand-plaster)
 }
 
 .error-card p {
-    color: #aeb8c8;
+    color: var(--brand-grey-dawn);
     line-height: 1.6
 }
 

@@ -79,7 +79,7 @@ REST_FRAMEWORK = {
 }
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "8"))
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
-EVENT_NAME = os.getenv("EVENT_NAME", "SHIERA HACKATON")
+EVENT_NAME = os.getenv("EVENT_NAME", "Shiera Hackathon")
 EVENT_DATE = os.getenv("EVENT_DATE", "Sunday, January 10, 2027  ")
 EVENT_LOCATION = os.getenv("EVENT_LOCATION", "KJUMJ reyan mesjid")
 EVENT_TAGLINE = os.getenv("EVENT_TAGLINE", "Empowering the next Generation of tech innovators")
@@ -89,4 +89,4 @@ EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Hackathon Team <noreply@example.com>")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Shiera Team <noreply@example.com>")

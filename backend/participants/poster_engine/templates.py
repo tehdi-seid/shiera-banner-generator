@@ -2,19 +2,19 @@ POSTER_TEMPLATES = [
     {
         "id": "cinematic",
         "name": "Dark Cinematic",
-        "description": "Full-photo background, dark gradient, bold white type.",
-        "accent": "#F4F1EA",
+        "description": "Full-photo background, Corbeau gradient, crisp Plaster type.",
+        "accent": "#EAEAEA",
     },
     {
         "id": "bold",
         "name": "Bold Graphic",
-        "description": "High-energy blocks, bright accent color, oversized type.",
-        "accent": "#C8FF3D",
+        "description": "High-energy Corbeau blocks, Gloomy Purple accent, bold type.",
+        "accent": "#8763D9",
     },
     {
         "id": "minimal",
         "name": "Clean Minimal",
-        "description": "Editorial layout with a light panel and restrained typography.",
-        "accent": "#D9E7FF",
+        "description": "Editorial Plaster panel with Corbeau and Gloomy Purple accents.",
+        "accent": "#B9C1CE",
     },
 ]
