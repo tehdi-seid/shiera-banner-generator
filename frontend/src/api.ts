@@ -1,11 +1,13 @@
 import type { Invitation } from "./types";
-
-const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "");
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"
+).replace(/\/$/, "");
 
 export async function getInvitation(token: string): Promise<Invitation> {
   const response = await fetch(`${API_URL}/invitations/${token}/`);
   const data = await response.json();
-  if (!response.ok) throw new Error(data.detail || "Could not load this invitation.");
+  if (!response.ok)
+    throw new Error(data.detail || "Could not load this invitation.");
   return data as Invitation;
 }
 
