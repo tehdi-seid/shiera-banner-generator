@@ -7,7 +7,7 @@ import {
   LoaderCircle,
   UploadCloud,
 } from "lucide-react";
-import { createPoster, getInvitation } from "./api";
+import { clearPoster, createPoster, getInvitation } from "./api";
 import { ShieraLogo, ShieraMark } from "./components/ShieraLogo";
 import type { Invitation, PosterTemplate } from "./types";
 
@@ -24,8 +24,11 @@ function App() {
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState("");
   const [posterUrl, setPosterUrl] = useState("");
+  const [posterToken, setPosterToken] = useState("");
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadedNotice, setDownloadedNotice] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -39,8 +42,9 @@ function App() {
     getInvitation(token)
       .then((data) => {
         setInvitation(data);
-        setName(data.name || "");
-        if (data.poster_url) setPosterUrl(data.poster_url);
+        setName(data.completed ? "" : data.name || "");
+        setPosterUrl("");
+        setPosterToken("");
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
@@ -67,8 +71,10 @@ function App() {
       return;
     }
     setError("");
+    setDownloadedNotice(false);
     setPhoto(file);
     setPosterUrl("");
+    setPosterToken("");
   };
 
   const handleGenerate = async () => {
@@ -82,6 +88,7 @@ function App() {
     }
     setGenerating(true);
     setError("");
+    setDownloadedNotice(false);
     try {
       const result = await createPoster(token, {
         name: name.trim(),
@@ -89,10 +96,52 @@ function App() {
         photo,
       });
       setPosterUrl(result.poster_url);
+      setPosterToken(result.poster_token);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setGenerating(false);
+    }
+  };
+
+  const handleDownload = async () => {
+    if (!posterUrl || downloading) return;
+    setDownloading(true);
+    setError("");
+    try {
+      const response = await fetch(posterUrl);
+      if (!response.ok) {
+        throw new Error("Could not download your poster. Please try again.");
+      }
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const safeName = name
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = safeName ? `shiera-poster-${safeName}.png` : "shiera-poster.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+
+      if (posterToken) {
+        await clearPoster(token, posterToken);
+      }
+      setPosterUrl("");
+      setPosterToken("");
+      setDownloadedNotice(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not download your poster. Please try again.",
+      );
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -211,6 +260,8 @@ function App() {
                 onSelect={() => {
                   setTemplate(item.id);
                   setPosterUrl("");
+                  setPosterToken("");
+                  setDownloadedNotice(false);
                 }}
               />
             ))}
@@ -272,46 +323,73 @@ function App() {
                   </div>
                 )}
                 <div className="mock-shade" />
-                {template !== "minimal" && (
-                  <div className="mock-brand">
-                    <ShieraLogo variant="dark" size={45} />
-                  </div>
-                )}
-                <div className="mock-copy">
-                  {template === "minimal" && (
-                    <div className="mock-brand-inline">
-                      <ShieraLogo variant="light" size={45} />
-                    </div>
-                  )}
-                  <span className="mock-badge">
-                    {template === "bold"
-                      ? "OFFICIALLY IN"
-                      : "ACCEPTED PARTICIPANT"}
-                  </span>
-                  {template === "minimal" ? (
-                    <>
-                      <h3>ACCEPTED.</h3>
-                      <strong>{name || "Your Name"}</strong>
-                    </>
-                  ) : (
-                    <>
-                      <p>I'm joining</p>
-                      <h3>{invitation.event.name}</h3>
-                      <strong>{name || "Your Name"}</strong>
-                    </>
-                  )}
-                  <small>
-                    {invitation.event.date} · {invitation.event.location}
-                  </small>
+                <div className="mock-tiles" aria-hidden="true">
+                  <span className="tile t1" />
+                  <span className="tile t2" />
+                  <span className="tile t3" />
+                  <span className="tile t4" />
+                  <span className="tile t5" />
+                  <span className="tile t6" />
                 </div>
-                <div className="mock-footer">{invitation.event.tagline}</div>
+                <div className="mock-header">
+                  <ShieraLogo variant="dark" size={26} />
+                  <div className="mock-cta">
+                    <span>SEE YOU AT</span>
+                    <span>THE EVENT!</span>
+                  </div>
+                </div>
+                <div className="mock-name-card-wrap">
+                  <div className="mock-ribbon-row">
+                    <span className="mock-ribbon">
+                      {template === "bold"
+                        ? "OFFICIALLY IN"
+                        : template === "minimal"
+                          ? "SHIERA PARTICIPANT"
+                          : "PARTICIPANT"}
+                    </span>
+                    <span className="mock-ribbon-notch" aria-hidden="true" />
+                  </div>
+                  <div className="mock-name-card">
+                    <strong>{name || "Your Name"}</strong>
+                  </div>
+                </div>
+                <div className="mock-divider" aria-hidden="true" />
+                <div className="mock-footer">
+                  <ShieraLogo variant="mono-light" size={20} />
+                  <div className="mock-footer-meta">
+                    <strong>{invitation.event.name.toUpperCase()}</strong>
+                    <small>
+                      {invitation.event.date} · {invitation.event.location}
+                    </small>
+                  </div>
+                </div>
               </div>
             )}
           </div>
           {posterUrl ? (
-            <a className="download-button" href={posterUrl} download>
-              <ArrowDownToLine size={18} /> Download your poster
-            </a>
+            <button
+              type="button"
+              className="download-button"
+              onClick={handleDownload}
+              disabled={downloading}
+            >
+              {downloading ? (
+                <>
+                  <LoaderCircle className="spin" size={18} /> Downloading...
+                </>
+              ) : (
+                <>
+                  <ArrowDownToLine size={18} /> Download your poster
+                </>
+              )}
+            </button>
+          ) : downloadedNotice ? (
+            <div className="preview-hint">
+              <Check size={15} />
+              <span>
+                Your poster has been downloaded and removed from this invitation.
+              </span>
+            </div>
           ) : (
             <div className="preview-hint">
               <ShieraMark size={15} />

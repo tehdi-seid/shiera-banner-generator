@@ -1,4 +1,5 @@
 
+import logging
 import uuid
 import tempfile
 from pathlib import Path
@@ -6,17 +7,21 @@ from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 
 from django.conf import settings
+from django.core import signing
 from django.core.files import File
 from django.shortcuts import get_object_or_404
 
 from rest_framework.decorators import api_view, parser_classes
-from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
 from rest_framework import status
 
 from .models import Participant
 from .poster_engine.templates import POSTER_TEMPLATES
 from .poster_engine.generator import generate_poster
+
+logger = logging.getLogger(__name__)
+POSTER_CLEAR_SALT = "participant-poster-clear"
 
 
 @api_view(["GET"])
@@ -38,7 +43,7 @@ def invitation_detail(request, token):
 
     return Response({
         "email": participant.email,
-        "name": participant.name,
+        "name": "" if participant.is_completed else participant.name,
         "templates": POSTER_TEMPLATES,
         "event": {
             "name": settings.EVENT_NAME,
@@ -47,10 +52,7 @@ def invitation_detail(request, token):
             "tagline": settings.EVENT_TAGLINE,
         },
         "completed": participant.is_completed,
-        "poster_url": (
-            request.build_absolute_uri(participant.poster.url)
-            if participant.poster else None
-        ),
+        "poster_url": None,
     })
 
 
@@ -173,6 +175,14 @@ def generate_participant_poster(request, token):
             participant.is_completed = True
             participant.save()
 
+        poster_token = signing.dumps(
+            {
+                "token": participant.token,
+                "poster_name": participant.poster.name,
+            },
+            salt=POSTER_CLEAR_SALT,
+        )
+
         return Response({
             "message": "Your poster is ready!",
             "name": participant.name,
@@ -180,13 +190,67 @@ def generate_participant_poster(request, token):
             "poster_url": request.build_absolute_uri(
                 participant.poster.url
             ),
+            "poster_token": poster_token,
         }, status=status.HTTP_201_CREATED)
 
-    except Exception:
-        import logging
-        logging.exception("Poster generation failed")
+    except Exception as exc:
+        logger.exception("Poster generation failed")
 
+        detail = (
+            f"Poster generation failed: {exc}"
+            if settings.DEBUG
+            else "Poster generation failed. Please try again."
+        )
         return Response(
-            {"detail": "Poster generation failed. Please try again."},
+            {"detail": detail},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+
+@api_view(["POST"])
+@parser_classes([JSONParser])
+def clear_participant_poster(request, token):
+    participant = get_object_or_404(Participant, token=token)
+
+    if participant.is_expired():
+        return Response(
+            {"detail": "This invitation has expired."},
+            status=410
+        )
+
+    poster_token = request.data.get("poster_token")
+    if not poster_token or not isinstance(poster_token, str):
+        return Response(
+            {"detail": "Missing poster cleanup token."},
+            status=400
+        )
+
+    try:
+        payload = signing.loads(
+            poster_token,
+            salt=POSTER_CLEAR_SALT,
+            max_age=60 * 60 * 24,
+        )
+    except signing.BadSignature:
+        return Response(
+            {"detail": "Invalid or expired poster cleanup token."},
+            status=400
+        )
+
+    poster_name = payload.get("poster_name")
+    if payload.get("token") != participant.token or not poster_name or not isinstance(poster_name, str):
+        return Response(
+            {"detail": "Invalid poster cleanup token."},
+            status=400
+        )
+
+    try:
+        participant.poster.storage.delete(poster_name)
+    except Exception:
+        logger.exception("Failed to delete generated poster from storage: %s", poster_name)
+
+    if participant.poster and participant.poster.name == poster_name:
+        participant.poster = ""
+        participant.save(update_fields=["poster", "updated_at"])
+
+    return Response({"cleared": True})

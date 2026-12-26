@@ -441,11 +441,12 @@ input {
 }
 
 .generate-button:hover:not(:disabled),
-.download-button:hover {
+.download-button:hover:not(:disabled) {
     opacity: .92
 }
 
-.generate-button:disabled {
+.generate-button:disabled,
+.download-button:disabled {
     opacity: .6;
     cursor: wait
 }
@@ -515,7 +516,7 @@ input {
     aspect-ratio: 4/5;
     position: relative;
     overflow: hidden;
-    background: var(--brand-corbeau);
+    background: linear-gradient(180deg, #121117 0%, #221c3a 52%, #6c52ce 100%);
     color: var(--brand-plaster)
 }
 
@@ -524,7 +525,9 @@ input {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    inset: 0
+    object-position: 50% 34%;
+    inset: 0;
+    filter: grayscale(1) contrast(1.14) brightness(0.96)
 }
 
 .mock-placeholder {
@@ -535,8 +538,8 @@ input {
     justify-content: center;
     flex-direction: column;
     gap: 12px;
-    color: var(--brand-grey-dawn);
-    background: linear-gradient(145deg, #27174d, var(--brand-corbeau) 58%, var(--brand-black-wash))
+    color: rgba(234, 234, 234, 0.72);
+    background: linear-gradient(180deg, #121117 0%, #241d42 54%, #6c52ce 100%)
 }
 
 .mock-placeholder span {
@@ -546,151 +549,193 @@ input {
 .mock-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(18, 9, 40, 0.32) 0%, rgba(18, 9, 40, 0.14) 30%, rgba(18, 9, 40, 0.96) 100%)
+    background:
+        radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(18, 17, 23, 0.58) 100%),
+        linear-gradient(180deg, rgba(18, 17, 23, 0.94) 0%, rgba(18, 17, 23, 0.55) 18%, rgba(34, 28, 58, 0.12) 34%, rgba(102, 74, 198, 0.44) 68%, rgba(108, 82, 206, 0.90) 88%, rgba(128, 98, 224, 0.96) 100%);
+    z-index: 1
 }
 
-.mock-brand {
+.mock-tiles {
     position: absolute;
-    top: 6%;
-    left: 7%;
-    z-index: 2
+    inset: 0;
+    z-index: 1;
+    pointer-events: none
 }
 
-.mock-brand-inline {
-    margin-bottom: 12px
-}
-
-.mock-copy {
+.mock-tiles .tile {
     position: absolute;
-    left: 7%;
-    right: 6%;
-    bottom: 12%;
+    background: rgba(255, 255, 255, 0.065);
+    border-radius: 4px
+}
+
+.mock-tiles .t1 { width: 15%; height: 12%; left: 5%; top: 21%; transform: rotate(45deg) }
+.mock-tiles .t2 { width: 13%; height: 10%; left: 28%; top: 14% }
+.mock-tiles .t3 { width: 13%; height: 10%; right: 28%; top: 14% }
+.mock-tiles .t4 { width: 15%; height: 12%; right: 5%; top: 21%; transform: rotate(45deg) }
+.mock-tiles .t5 { width: 15%; height: 12%; left: 5%; top: 36%; transform: rotate(45deg) }
+.mock-tiles .t6 { width: 15%; height: 12%; right: 5%; top: 36%; transform: rotate(45deg) }
+
+.mock-header {
+    position: absolute;
+    top: 4.5%;
+    left: 6.5%;
+    right: 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 3
+}
+
+.mock-cta {
     display: flex;
     flex-direction: column;
-    align-items: flex-start
+    align-items: flex-end;
+    font-size: clamp(9px, 1.25vw, 13px);
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    color: #f4f2fa;
+    font-weight: 400
 }
 
-.mock-badge {
-    background: var(--brand-plaster);
-    color: var(--brand-corbeau);
-    border-radius: 30px;
-    padding: 8px 12px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    margin-bottom: 20px
+.mock-name-card-wrap {
+    position: absolute;
+    left: 10%;
+    right: 8%;
+    bottom: 19.5%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 3
 }
 
-.mock-copy p {
-    font-size: clamp(13px, 2vw, 18px);
-    margin: 0 0 5px;
-    color: var(--brand-grey-dawn)
+.mock-ribbon-row {
+    display: flex;
+    align-items: flex-end
 }
 
-.mock-copy h3 {
-    font: 500 clamp(23px, 4vw, 42px)/1.05 'Delight', 'Space Grotesk', sans-serif;
-    letter-spacing: -.02em;
-    margin: 0 0 20px;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    color: var(--brand-white)
-}
-
-.mock-copy strong {
-    font: 500 clamp(18px, 2.8vw, 28px) 'Delight', 'Space Grotesk', sans-serif;
-    margin-bottom: 10px;
-    color: var(--brand-plaster)
-}
-
-.mock-copy small {
+.mock-ribbon {
+    background: #6a4dcc;
+    color: var(--brand-white);
+    padding: 6px 13px;
     font-size: clamp(8px, 1vw, 11px);
-    color: var(--brand-grey-dawn)
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    text-transform: uppercase
+}
+
+.mock-ribbon-notch {
+    width: 14px;
+    height: 14px;
+    background: #9276eb;
+    display: block
+}
+
+.mock-name-card {
+    background: #ece8f8;
+    color: #161028;
+    padding: 9px 16px;
+    min-width: 44%;
+    max-width: 100%;
+    box-shadow: 0 10px 26px rgba(18, 9, 40, 0.25)
+}
+
+.mock-name-card strong {
+    display: block;
+    font: 500 clamp(17px, 2.3vw, 24px)/1.12 'Delight', 'Space Grotesk', sans-serif;
+    color: #161028;
+    overflow-wrap: anywhere
+}
+
+.mock-divider {
+    position: absolute;
+    left: 5.5%;
+    right: 5.5%;
+    bottom: 12.6%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 226, 255, 0.65) 12%, rgba(232, 226, 255, 0.65) 88%, transparent);
+    z-index: 3
 }
 
 .mock-footer {
     position: absolute;
     bottom: 0;
-    height: 5%;
-    background: var(--brand-plaster);
-    color: var(--brand-corbeau);
-    width: 100%;
+    left: 6.5%;
+    right: 6.5%;
+    height: 12.5%;
     display: flex;
     align-items: center;
-    padding: 0 7%;
-    font-size: 9px;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    font-weight: 700;
-    text-align: center
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 3
+}
+
+.mock-footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 0
+}
+
+.mock-footer-meta strong {
+    font-size: clamp(8px, 1vw, 10px);
+    letter-spacing: 0.08em;
+    color: #f4f2fa;
+    font-weight: 700
+}
+
+.mock-footer-meta small {
+    font-size: clamp(7px, 0.85vw, 9px);
+    color: rgba(236, 232, 248, 0.88);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%
 }
 
 .poster-frame.bold .mock-shade {
-    background: linear-gradient(180deg, rgba(18, 9, 40, 0.3) 0%, rgba(135, 99, 217, 0.08) 38%, rgba(18, 9, 40, 0.94) 100%)
+    background:
+        radial-gradient(ellipse at 50% 40%, transparent 32%, rgba(16, 12, 30, 0.56) 100%),
+        linear-gradient(180deg, rgba(16, 12, 30, 0.84) 0%, rgba(52, 32, 108, 0.14) 28%, rgba(124, 82, 220, 0.50) 66%, rgba(126, 86, 222, 0.94) 88%, rgba(148, 108, 238, 0.98) 100%)
 }
 
-.poster-frame.bold .mock-poster::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1.6%;
-    background: var(--brand-purple);
-    z-index: 2
+.poster-frame.bold .mock-tiles .tile {
+    background: rgba(196, 178, 255, 0.09)
 }
 
-.poster-frame.bold .mock-badge {
-    background: var(--brand-purple);
-    color: var(--brand-white);
-    border-radius: 3px
+.poster-frame.bold .mock-ribbon {
+    background: var(--brand-purple)
 }
 
-.poster-frame.bold .mock-copy h3 {
-    color: var(--brand-purple);
-    font-size: clamp(29px, 5vw, 52px)
+.poster-frame.bold .mock-ribbon-notch {
+    background: #b094fa
 }
 
-.poster-frame.bold .mock-footer {
-    background: var(--brand-purple);
-    color: var(--brand-white)
+.poster-frame.bold .mock-name-card {
+    background: var(--brand-white)
 }
 
 .poster-frame.minimal .mock-shade {
-    background: linear-gradient(180deg, rgba(18, 9, 40, 0.06) 35%, rgba(18, 9, 40, 0.45) 100%)
+    background:
+        radial-gradient(ellipse at 50% 40%, transparent 32%, rgba(22, 22, 28, 0.56) 100%),
+        linear-gradient(180deg, rgba(22, 22, 28, 0.80) 0%, rgba(46, 42, 68, 0.10) 28%, rgba(90, 72, 160, 0.36) 66%, rgba(96, 76, 172, 0.86) 88%, rgba(118, 96, 198, 0.94) 100%)
 }
 
-.poster-frame.minimal .mock-copy {
-    background: var(--brand-plaster);
-    color: var(--brand-corbeau);
-    left: 5%;
-    right: 5%;
-    bottom: 9%;
-    padding: 6%;
-    border-radius: 8px
+.poster-frame.minimal .mock-tiles .tile {
+    background: rgba(234, 234, 234, 0.048)
 }
 
-.poster-frame.minimal .mock-badge {
-    background: transparent;
-    color: #4f4668;
-    padding: 0;
-    margin-bottom: 10px
+.poster-frame.minimal .mock-ribbon {
+    background: #4e3a94
 }
 
-.poster-frame.minimal .mock-copy h3 {
-    color: var(--brand-corbeau)
+.poster-frame.minimal .mock-ribbon-notch {
+    background: var(--brand-purple)
 }
 
-.poster-frame.minimal .mock-copy strong {
-    color: var(--brand-corbeau)
-}
-
-.poster-frame.minimal .mock-copy small {
-    color: #4f4668
-}
-
-.poster-frame.minimal .mock-footer {
-    background: var(--brand-corbeau);
-    color: var(--brand-plaster)
+.poster-frame.minimal .mock-name-card {
+    background: var(--brand-plaster)
 }
 
 .final-poster {

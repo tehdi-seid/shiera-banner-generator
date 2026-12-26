@@ -2,19 +2,19 @@ POSTER_TEMPLATES = [
     {
         "id": "cinematic",
         "name": "Dark Cinematic",
-        "description": "Full-photo background, Corbeau gradient, crisp Plaster type.",
-        "accent": "#EAEAEA",
+        "description": "Monochrome portrait, deep violet gradient, stepped name card.",
+        "accent": "#8763D9",
     },
     {
         "id": "bold",
         "name": "Bold Graphic",
-        "description": "High-energy Corbeau blocks, Gloomy Purple accent, bold type.",
-        "accent": "#8763D9",
+        "description": "Vibrant Gloomy Purple glow, crisp diamond tiles, white name card.",
+        "accent": "#A78BFA",
     },
     {
         "id": "minimal",
         "name": "Clean Minimal",
-        "description": "Editorial Plaster panel with Corbeau and Gloomy Purple accents.",
+        "description": "Muted slate-to-violet fade with soft Plaster name card.",
         "accent": "#B9C1CE",
     },
 ]
